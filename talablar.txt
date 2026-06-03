@@ -1,0 +1,382 @@
+Siz senior Full Stack PHP Developer va System Architect sifatida ishlang.
+
+Menga quyidagi talablar asosida to'liq web platforma yaratish uchun professional loyiha arxitekturasi, database dizayni, sahifalar, funksiyalar, API lar, ER diagram, folder structure va kodlarni ishlab chiqing.
+
+Project Name
+
+Talabalar uchun Antiplagiat Tizimi
+
+Loyihaning maqsadi
+
+Universitet talabalari tomonidan topshirilgan mustaqil ishlar, kurs ishlari, laboratoriya ishlari va boshqa topshiriqlarni avtomatik ravishda:
+
+Plagiat tekshirish
+AI (ChatGPT, Claude, Gemini va boshqalar) yordamida yozilganlik ehtimolini aniqlash
+O'qituvchini xabardor qilish
+Talabalar topshiriqlarini boshqarish
+
+uchun mo'ljallangan web platforma ishlab chiqilsin.
+
+Texnologiyalar
+
+Backend:
+
+PHP 8.3
+MVC Architecture
+OOP PHP
+
+Frontend:
+
+HTML5
+CSS3
+Bootstrap 5
+JavaScript
+AJAX
+
+Database:
+
+MySQL 8
+
+Server:
+
+Apache/Nginx
+
+Authentication:
+
+Session Based Authentication
+Foydalanuvchi Rollari
+
+Tizimda 3 ta rol mavjud:
+
+Admin
+Teacher
+Student
+1. ADMIN PANEL
+
+Admin tizimning barcha qismlarini boshqaradi.
+
+Dashboard
+
+Quyidagilar statistikasi chiqsin:
+
+Jami talabalar
+Jami o'qituvchilar
+Jami guruhlar
+Jami topshiriqlar
+Jami yuklangan ishlar
+Tekshirilgan ishlar
+Rad etilgan ishlar
+Baholash kutayotgan ishlar
+
+Grafiklar:
+
+Oylar kesimida topshirilgan ishlar
+Fakultetlar kesimida topshiriqlar
+Foydalanuvchilar boshqaruvi
+
+CRUD:
+
+Teachers
+Create
+Read
+Update
+Delete
+
+Maydonlar:
+
+F.I.O
+Login
+Password
+Email
+Telefon
+Kafedra
+Students
+
+CRUD
+
+Maydonlar:
+
+F.I.O
+Login
+Password
+Email
+Telefon
+Guruh
+O'quv yillari boshqaruvi
+
+CRUD
+
+Misollar:
+
+2025-2026
+2026-2027
+Fakultetlar
+
+CRUD
+
+Kafedralar
+
+CRUD
+
+Guruhlar
+
+CRUD
+
+Bog'lanishlar:
+
+Faculty
+Department
+Academic Year
+Rollar boshqaruvi
+
+RBAC (Role Based Access Control)
+
+Admin:
+
+Rollarni yaratish
+Tahrirlash
+O'chirish
+Permission berish
+2. TEACHER PANEL
+
+Teacher o'z fanlari bo'yicha topshiriqlar yaratadi.
+
+Dashboard
+
+Ko'rsatilsin:
+
+Mening topshiriqlarim
+Menga yuborilgan ishlar
+Baholangan ishlar
+Baholash kutilayotgan ishlar
+Topshiriqlar
+
+CRUD
+
+Maydonlar:
+
+Nomi
+Tavsif
+Fan
+Deadline
+Maksimal ball
+Biriktirilgan guruhlar
+Fayl biriktirish
+Student Submissions
+
+Teacher quyidagilarni ko'radi:
+
+Student
+Guruh
+Topshiriq
+Yuklangan sana
+Plagiat foizi
+AI Usage foizi
+Status
+Notification System
+
+Agar:
+
+Plagiat > 60%
+
+YOKI
+
+AI Usage > 60%
+
+bo'lsa
+
+Teacher dashboardiga notification chiqsin:
+
+"Baholash uchun yangi ish keldi"
+
+Teacher:
+
+Faylni yuklab ko'rsin
+Izoh yozsin
+Ball qo'ysin
+Yakuniy status bersin
+
+Statuslar:
+
+Pending
+Under Review
+Approved
+Rejected
+3. STUDENT PANEL
+Dashboard
+
+Ko'rsatilsin:
+
+Topshiriqlar soni
+Topshirilgan ishlar
+Rad etilgan ishlar
+Baholangan ishlar
+Topshiriqlar
+
+Talaba o'z guruhiga tegishli topshiriqlarni ko'radi.
+
+Ko'rinishi:
+
+Topshiriq nomi
+Fan
+O'qituvchi
+Deadline
+Status
+Fayl yuklash
+
+Qo'llab-quvvatlanadigan formatlar:
+
+PDF
+DOCX
+DOC
+TXT
+
+Upload qilingandan so'ng:
+
+1-bosqich
+
+Fayldan matn ajratib olinsin.
+
+2-bosqich
+
+Plagiat tekshirilsin.
+
+3-bosqich
+
+AI Usage tekshirilsin.
+
+Natijalar:
+
+Plagiat %
+AI Usage %
+Upload time
+Qaror qabul qilish logikasi
+
+IF
+
+Plagiat >= 60
+
+OR
+
+AI Usage >= 60
+
+THEN
+
+Status:
+
+"Waiting Teacher Review"
+
+Teacher notification oladi.
+
+ELSE
+
+Status:
+
+"Rejected Automatically"
+
+Talaba va o'qituvchi ko'radi.
+
+Antiplagiat Moduli
+
+Loyihada ichki antiplagiat mexanizmi ishlab chiqilsin.
+
+Algoritmlar:
+
+Cosine Similarity
+TF-IDF
+N-Gram Analysis
+Fingerprinting
+
+Tekshirish manbalari:
+
+Oldin yuklangan talabalar ishlari
+Tizimdagi barcha hujjatlar
+
+Natija:
+
+0% – 100%
+
+AI Detection Moduli
+
+AI foydalanish ehtimolini aniqlash.
+
+Algoritmlar:
+
+Perplexity Analysis
+Burstiness Analysis
+Sentence Pattern Analysis
+Statistical Language Analysis
+
+Natija:
+
+0% – 100%
+
+Database Design
+
+To'liq MySQL schema yarating.
+
+Jadvallar:
+
+users
+roles
+permissions
+role_permissions
+academic_years
+faculties
+departments
+groups
+teachers
+students
+assignments
+assignment_groups
+submissions
+plagiarism_results
+ai_detection_results
+notifications
+grades
+activity_logs
+
+Har bir jadval uchun:
+
+Fields
+Data Types
+PK
+FK
+Indexes
+
+yaratilsin.
+
+Qo'shimcha Talablar
+Responsive Design
+Bootstrap Admin Dashboard
+DataTables Integration
+SweetAlert Notifications
+AJAX CRUD
+Pagination
+Search
+Filtering
+File Validation
+CSRF Protection
+XSS Protection
+SQL Injection Protection
+Audit Log System
+Natija
+
+Quyidagilarni ketma-ket ishlab chiq:
+
+System Architecture
+ER Diagram
+Database Schema
+Folder Structure
+Authentication System
+RBAC System
+Admin Module
+Teacher Module
+Student Module
+Antiplagiat Engine
+AI Detection Engine
+API Endpoints
+UI/UX Wireframes
+Full Source Code
+
+Kodlar professional darajada, production-ready va kengaytirish mumkin bo'lgan arxitekturada yozilsin.
