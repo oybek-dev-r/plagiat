@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             data: d => { d.assignment_id = document.getElementById('filterAssignment').value; } },
         language: { search:'Qidirish:', lengthMenu:'_MENU_ ta', info:'_TOTAL_ tadan _START_–_END_',
             infoEmpty:"Ma'lumot yo'q", zeroRecords:'Topilmadi', paginate:{ next:'›', previous:'‹' } },
-        order: [[7,'desc']], pageLength: 15,
+        responsive: true, order: [[7,'desc']], pageLength: 15,
         columns: [
             { data: 'id' },
             { data: 'student_name' },

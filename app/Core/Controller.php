@@ -49,9 +49,13 @@ abstract class Controller
         if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
             if (!Csrf::verify(Csrf::fromRequest())) {
                 if ($this->request->isAjax()) {
-                    Response::error('CSRF token noto\'g\'ri yoki muddati tugagan.', 419);
+                    Response::error('Sahifa muddati tugagan. Sahifani yangilab, qaytadan urinib ko\'ring.', 419);
                 }
-                Response::abort(419, 'CSRF token noto\'g\'ri yoki muddati tugagan.');
+                // Non-AJAX (oddiy form): 419 sahifa o'rniga ortga qaytarib, xabar beramiz.
+                // Bu mobil brauzerda eski sahifadan jo'natilgan formani yumshoq hal qiladi.
+                Session::flash('error', 'Sahifa muddati tugagan. Iltimos, qaytadan urinib ko\'ring.');
+                $referer = $_SERVER['HTTP_REFERER'] ?? '/';
+                Response::redirect($referer);
             }
         }
     }

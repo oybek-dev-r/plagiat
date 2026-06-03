@@ -6,6 +6,7 @@ use App\Core\Controller;
 use App\Core\Auth;
 use App\Core\Session;
 use App\Core\Middleware;
+use App\Core\Response;
 use App\Models\ActivityLog;
 
 class AuthController extends Controller
@@ -16,6 +17,8 @@ class AuthController extends Controller
         if (Auth::check()) {
             $this->redirect(Middleware::homeForRole(Auth::role()));
         }
+        // Prevent caching so the CSRF token is never stale (fixes mobile 419)
+        Response::noCache();
         $this->view('auth.login', ['title' => 'Tizimga kirish'], 'layouts.auth');
     }
 

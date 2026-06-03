@@ -18,9 +18,19 @@ class Session
             'lifetime' => Config::get('session.lifetime', 7200),
             'path'     => '/',
             'httponly' => true,
+            'secure'   => self::isHttps(),   // HTTPS'da cookie faqat xavfsiz ulanishda yuboriladi
             'samesite' => 'Lax',
         ]);
         session_start();
+    }
+
+    /** HTTPS aniqlash (reverse-proxy / load balancer orqasida ham). */
+    public static function isHttps(): bool
+    {
+        return (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+            || (($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '') === 'on')
+            || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443);
     }
 
     public static function set(string $key, mixed $value): void

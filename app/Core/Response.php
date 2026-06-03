@@ -31,6 +31,17 @@ class Response
         exit;
     }
 
+    /**
+     * Prevent the browser (especially mobile) from caching a page.
+     * Used on the login page so the CSRF token is always fresh.
+     */
+    public static function noCache(): void
+    {
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+    }
+
     public static function abort(int $status, string $message = ''): void
     {
         http_response_code($status);
